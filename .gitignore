@@ -2,5 +2,8 @@ node_modules
 .next
 out
 .vercel
+.netlify
+.claude
 *.tsbuildinfo
 next-env.d.ts
+moca-site.zip

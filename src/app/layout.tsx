@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MoCA Self-Assessment",
-  description: "Montreal Cognitive Assessment — Interactive Screening Tool",
+  title: "Care Planning Portal",
+  description: "MoCA Cognitive Assessment & Advance Care Planning Guide",
 };
 
 export default function RootLayout({

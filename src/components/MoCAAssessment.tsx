@@ -937,10 +937,19 @@ export default function MoCAAssessment() {
       case "results": {
         const total = totalScore();
         const ds = domainScores();
-        const interpretation = total >= 26 ? { label: "Normal Cognition", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" }
+        const passed = total >= 26;
+        const interpretation = passed ? { label: "Normal Cognition", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" }
           : total >= 18 ? { label: "Possible Mild Cognitive Impairment", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-200" }
           : total >= 10 ? { label: "Possible Moderate Impairment", color: "text-orange-600", bg: "bg-orange-50", border: "border-orange-200" }
           : { label: "Possible Severe Impairment", color: "text-red-600", bg: "bg-red-50", border: "border-red-200" };
+
+        // Save results for ACP flow
+        if (typeof window !== "undefined") {
+          localStorage.setItem("moca_score", String(total));
+          localStorage.setItem("moca_passed", String(passed));
+        }
+        const fromACP = typeof window !== "undefined" && !!localStorage.getItem("acp_user_age");
+
         return (
           <div className="text-center">
             <h2 className="text-3xl font-bold text-stone-800 mb-2" style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}>Assessment Results</h2>
@@ -987,6 +996,29 @@ export default function MoCAAssessment() {
               </p>
             </div>
 
+            {fromACP && passed && (
+              <a
+                href="/acp"
+                className="inline-block w-full max-w-xs mx-auto py-4 px-6 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 text-white font-bold text-lg hover:opacity-90 transition-opacity shadow-md text-center mb-4"
+              >
+                Proceed to Advance Care Plan →
+              </a>
+            )}
+            {fromACP && !passed && (
+              <div className="max-w-md mx-auto bg-orange-50 border-2 border-orange-200 rounded-2xl p-5 text-left mb-4">
+                <p className="text-orange-800 text-sm leading-relaxed">
+                  <strong>Note:</strong> Your score is below 26, which suggests possible cognitive impairment.
+                  We recommend consulting a healthcare professional before completing your Advance Care Plan.
+                  A caregiver or family member may assist you with the ACP process.
+                </p>
+                <a
+                  href="/"
+                  className="inline-block mt-3 py-2 px-4 rounded-lg bg-orange-100 border border-orange-300 text-orange-800 font-semibold text-sm hover:bg-orange-200 transition-colors"
+                >
+                  Back to Home
+                </a>
+              </div>
+            )}
             <button onClick={() => {
               setSection(0);
               setScores({});
